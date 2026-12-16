@@ -12,7 +12,8 @@ function getResourceLockNavigationItem($panel, string $group = 'Settings', strin
        return str_contains($key, $group);
     });
 
-    return $navigationItem->getItems()[$label];
+    return collect($navigationItem->getItems())
+        ->first(fn ($item) => $item->getLabel() === $label);
 }
 
 describe('Navigation Registration', function () {
